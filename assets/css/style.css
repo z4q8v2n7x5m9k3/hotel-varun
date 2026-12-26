@@ -303,8 +303,10 @@ h3 { font-size: 21px; line-height: 1.2; }
 .foot__icons a { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: rgba(255, 255, 255, 0.1); color: #fff; }
 .foot__icons svg { width: 19px; height: 19px; }
 .foot__word { margin-top: 26px; font: 400 clamp(56px, 15.5vw, 200px)/0.95 var(--display); letter-spacing: -0.04em; text-align: center; white-space: nowrap; color: transparent; background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0) 90%); -webkit-background-clip: text; background-clip: text; user-select: none; }
-.foot__base { display: grid; gap: 4px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; }
-.foot__base a { font-weight: 600; color: #fff; }
+.foot__base { display: grid; gap: 12px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.15); font-size: 14px; }
+.foot__by { display: inline-flex; align-items: center; gap: 10px; width: max-content; max-width: 100%; color: inherit; }
+.foot__by img { width: auto; height: 26px; transition: transform 0.5s var(--ease); }
+.foot__by:hover img { transform: scale(1.06); }
 
 /* Quick contact */
 .fab { position: fixed; z-index: 25; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom)); display: grid; justify-items: end; gap: 10px; transition: opacity 0.4s, transform 0.5s var(--ease), visibility 0s; }
@@ -377,6 +379,9 @@ h3 { font-size: 21px; line-height: 1.2; }
   .nav .pill { padding: 0 4px; }
   .nav .pill span { display: none; }
   .hero h1 { font-size: 37px; }
+  .foot__word { font-size: 15vw; }
+  .foot__by { gap: 8px; font-size: 13px; }
+  .foot__by img { height: 22px; }
 }
 
 @media (min-width: 810px) {
@@ -448,7 +453,7 @@ h3 { font-size: 21px; line-height: 1.2; }
   .foot__top { grid-template-columns: 1fr 230px; align-items: end; padding-bottom: 40px; }
   .foot__grid { grid-template-columns: 1.5fr 1fr 1fr 1.5fr; gap: 36px; padding-top: 40px; }
   .foot__grid > div:first-child, .foot__grid > div:last-child { grid-column: auto; }
-  .foot__base { display: flex; justify-content: space-between; }
+  .foot__base { display: flex; justify-content: space-between; align-items: center; }
   .fab { right: 26px; bottom: 26px; }
 }
 
