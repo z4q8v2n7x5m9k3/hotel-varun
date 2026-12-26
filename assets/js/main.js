@@ -7,7 +7,9 @@ const started = performance.now();
 const open = () => root.classList.add('ready');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const finish = () => setTimeout(open, calm ? 0 : Math.max(0, 2300 - (performance.now() - started)));
-if (document.readyState === 'complete') finish();
+// It plays once per visit; after that the page opens straight away
+if (root.classList.contains('seen')) requestAnimationFrame(() => requestAnimationFrame(open));
+else if (document.readyState === 'complete') finish();
 else addEventListener('load', finish);
 setTimeout(open, 4000);
 

@@ -89,6 +89,7 @@ h3 { font-size: 21px; line-height: 1.2; }
 @keyframes fill { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0); } }
 @keyframes letter { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 .ready .loader { transform: translateY(-100%); visibility: hidden; }
+.seen .loader { display: none; }
 
 /* Navigation: clear over the hero, a floating capsule after it */
 .nav { position: fixed; z-index: 40; top: 10px; left: 50%; display: flex; align-items: center; justify-content: space-between; gap: 6px; width: min(1220px, 100% - 20px); height: 60px; padding: 0 7px 0 16px; color: #fff; translate: -50% 0; transition: color 0.4s; }
@@ -473,6 +474,16 @@ h3 { font-size: 21px; line-height: 1.2; }
   .nav__links a { padding: 12px 17px; border-radius: 99px; font: 600 14px/1 var(--sans); transition: background-color 0.35s, color 0.35s; }
   .nav.is-solid .nav__links a.is-here { background: var(--blush); color: var(--wine); }
   .nav .pill { justify-self: end; }
+}
+
+/* Desktop services: eight whole cards on a gentle arc; each fades in on the right and out on the left, none is cut */
+@keyframes ride { 0% { transform: rotate(16deg); opacity: 0; } 9%, 91% { opacity: 1; } 100% { transform: rotate(-16deg); opacity: 0; } }
+@media (min-width: 1024px) {
+  .fan { --W: min(1400px, 100vw - 56px); --R: calc(var(--W) * 1.79); --w: calc(var(--W) * 0.109); --h: calc(var(--w) * 1.32); height: calc(var(--h) + var(--W) * 0.07 + 62px); overflow: visible; }
+  .fan ul { animation: none; will-change: auto; }
+  .fan li { box-shadow: 0 24px 34px -26px rgba(53, 16, 31, 0.75); transform: rotate(calc(14deg - var(--i) * 4deg)); animation: ride 48s linear calc(var(--i) * -6s) infinite; animation-play-state: inherit; will-change: transform, opacity; }
+  .fan li[aria-hidden] { display: none; }
+  .fan b { font-size: clamp(17px, 1.4vw, 21px); }
 }
 
 @media (prefers-reduced-motion: reduce) {
